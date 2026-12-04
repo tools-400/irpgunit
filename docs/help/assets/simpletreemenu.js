@@ -5,8 +5,8 @@
 var persisteduls=new Object()
 var ddtreemenu=new Object()
 
-ddtreemenu.closefolder="container.gif" //set image path to "closed" folder image
-ddtreemenu.openfolder="container.gif" //set image path to "open" folder image
+ddtreemenu.closefolder="plus.svg" //set image path to "closed" folder image
+ddtreemenu.openfolder="minus.svg" //set image path to "open" folder image
 
 //////////No need to edit beyond here///////////////////////////
 

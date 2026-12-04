@@ -8,7 +8,7 @@ body { /*Default body style*/
 	color: #000000; 
 	font-style: normal;
 	font-size: 0.8em;
-	margin-left: 32px;
+	margin-left: 4px;
 }
 
 a:link { /* color of links */
@@ -45,16 +45,30 @@ ulx {
 }
 
 .treeview li{ /*Style for LI elements in general (excludes an LI that contains sub lists)*/
-	background: white url(topic.gif) no-repeat left center;
 	list-style-type: none;
-	padding-left: 22px;
-	margin-bottom: 3px;
+	padding-left: 18px; /* column of the [+]/[-] box, empty for a topic */
+	margin-top: 3px; /* above, so that a chapter and its first page have the same gap */
+	line-height: 16px;
+}
+
+.treeview li:before{ /* icon in front of the label */
+	content: "";
+	display: inline-block;
+	width: 16px;
+	height: 13px;
+	margin-right: 4px;
+	vertical-align: -2px;
+	background: url(topic.gif) no-repeat;
 }
 
 .treeview li.submenu{ /* Style for LI that contains sub lists (other ULs). */
-	background: white url(container.gif) no-repeat left 1px;
+	background: url(plus.svg) no-repeat 4px 4px; /* [+], the script switches it to minus.svg */
 	cursor: hand !important;
 	cursor: pointer !important;
+}
+
+.treeview li.submenu:before{ /* icon of an LI that contains sub lists */
+	background-image: url(container.gif);
 }
 
 
@@ -64,4 +78,16 @@ ulx {
 
 .treeview .submenu ul li{ /*Style for LIs of ULs that are children of LIs (submenu) */
 	cursor: default;
+}
+
+#treemenu{ /* tree starts at the left edge, like the help tree of RDi */
+	padding-left: 0;
+}
+
+#treemenu > li{ /* root node: title of the help */
+	font-weight: bold;
+}
+
+#treemenu > li > ul{
+	font-weight: normal;
 }
